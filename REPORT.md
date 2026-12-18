@@ -175,7 +175,17 @@ The final models are trained on all league data. For each model, the hyper-param
 - The hyper-parameter grids are small (20 configurations per MLP), so other optimizers or learning-rate schedules were not explored. A wider weight-decay grid (up to 1e-2) did not change any selection, so the regularization range is adequately covered.
 - The repeated splits share matches, so the 5 test sets are not independent. Their standard deviation shows stability, but it is not an independent-sample confidence interval.
 
-## 6. Reproduction
+## 6. Future work
+
+The work below is planned. None of it has been carried out yet, so there are no results for it in this report.
+
+1. **Data size (learning curve):** train on 25%, 50%, 75% and 100% of the training matches in each split and track test log loss. If the curve is still falling at 100%, more unbiased data would help. If it is flat, the models are saturated and new features matter more than new data.
+2. **Distillation analysis (supplementary):** train a student model on the StatsBomb xG of the training shots only, and evaluate it on the real outcomes. This shows whether the gap to StatsBomb comes from our features or from label noise and limited data. It is reported separately and is not part of the main model comparison.
+3. **CNN on raw freeze-frames:** turn each freeze-frame into a small image of the area around the goal, with separate channels for opponents, teammates, the goalkeeper and the shooting cone, and combine a CNN with the tabular features. This tests whether a neural network can learn positional information from raw data instead of hand-crafted features. It uses the same splits, metrics and bootstrap as the main comparison.
+4. **Interactive GUI:** a simple application where the user places a shot on a pitch, sets the shot type, body part and the positions of the goalkeeper and defenders, and sees the predicted xG of each model side by side. It will use the final trained models and make the results easier to explore and present.
+5. **Final report and poster** with the main figures and conclusions.
+
+## 7. Reproduction
 
 ```powershell
 .\.venv\Scripts\python.exe src\extract_shots.py data\statsbomb data\shots.csv
