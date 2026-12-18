@@ -1,0 +1,7 @@
+A,B,metric,mean_diff,seeds_A_better_sig,seeds_B_better_sig,seeds_not_sig
+MLP-B,MLP-A,log_loss,-0.0001412472412855935,1,0,4
+MLP-B,MLP-A,brier,-5.2986478870728983e-05,1,0,4
+MLP-B,LogReg,log_loss,-0.0012896199877595643,0,0,5
+MLP-B,LogReg,brier,-0.00021282129142529972,1,0,4
+MLP-A,LogReg,log_loss,-0.001148372746473971,1,0,4
+MLP-A,LogReg,brier,-0.0001598348125545707,0,0,5

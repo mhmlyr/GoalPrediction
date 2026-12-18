@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Raw StatsBomb Open Data (5+ GB) - download it with the steps in README.md
+data/statsbomb/
+
+# Course documents (not part of the code)
+*.docx
+*.xlsx
+~$*
+
+# Old grid-search run, kept only locally
+outputs/_grid_v1/

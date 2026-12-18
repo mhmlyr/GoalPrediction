@@ -1,0 +1,127 @@
+{
+  "11": {
+    "Constant": {
+      "goal_rate": 0.0961978928080623
+    },
+    "LogReg": {
+      "C": 0.1,
+      "val_log_loss": 0.25513970851898193
+    },
+    "MLP-A": {
+      "lr": 0.001,
+      "batch_size": 1024,
+      "weight_decay": 0.001,
+      "val_log_loss": 0.2529008686542511,
+      "best_epoch": 121,
+      "epochs_run": 141
+    },
+    "MLP-B": {
+      "lr": 0.003,
+      "batch_size": 1024,
+      "weight_decay": 0.001,
+      "val_log_loss": 0.25248438119888306,
+      "best_epoch": 41,
+      "epochs_run": 61
+    }
+  },
+  "22": {
+    "Constant": {
+      "goal_rate": 0.09372872380664196
+    },
+    "LogReg": {
+      "C": 1.0,
+      "val_log_loss": 0.2612141966819763
+    },
+    "MLP-A": {
+      "lr": 0.001,
+      "batch_size": 256,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.2582187056541443,
+      "best_epoch": 91,
+      "epochs_run": 111
+    },
+    "MLP-B": {
+      "lr": 0.003,
+      "batch_size": 1024,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.25854840874671936,
+      "best_epoch": 42,
+      "epochs_run": 62
+    }
+  },
+  "33": {
+    "Constant": {
+      "goal_rate": 0.09512548630711724
+    },
+    "LogReg": {
+      "C": 1.0,
+      "val_log_loss": 0.24963293969631195
+    },
+    "MLP-A": {
+      "lr": 0.003,
+      "batch_size": 256,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.24823932349681854,
+      "best_epoch": 6,
+      "epochs_run": 26
+    },
+    "MLP-B": {
+      "lr": 0.001,
+      "batch_size": 256,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.24867010116577148,
+      "best_epoch": 6,
+      "epochs_run": 26
+    }
+  },
+  "44": {
+    "Constant": {
+      "goal_rate": 0.09646229097941077
+    },
+    "LogReg": {
+      "C": 0.1,
+      "val_log_loss": 0.24833127856254578
+    },
+    "MLP-A": {
+      "lr": 0.001,
+      "batch_size": 1024,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.24702005088329315,
+      "best_epoch": 125,
+      "epochs_run": 145
+    },
+    "MLP-B": {
+      "lr": 0.003,
+      "batch_size": 256,
+      "weight_decay": 0.0001,
+      "val_log_loss": 0.24722826480865479,
+      "best_epoch": 21,
+      "epochs_run": 41
+    }
+  },
+  "55": {
+    "Constant": {
+      "goal_rate": 0.09754145225843339
+    },
+    "LogReg": {
+      "C": 10.0,
+      "val_log_loss": 0.2554713785648346
+    },
+    "MLP-A": {
+      "lr": 0.003,
+      "batch_size": 256,
+      "weight_decay": 0.0,
+      "val_log_loss": 0.2534410357475281,
+      "best_epoch": 22,
+      "epochs_run": 42
+    },
+    "MLP-B": {
+      "lr": 0.001,
+      "batch_size": 256,
+      "weight_decay": 0.001,
+      "val_log_loss": 0.2542436718940735,
+      "best_epoch": 38,
+      "epochs_run": 58
+    }
+  }
+}

@@ -1,0 +1,51 @@
+﻿=== External test (6 tournaments, 7,508 shots) ===
+              log_loss   brier  roc_auc  pr_auc     ece  sum_xg_over_goals  calib_slope  calib_intercept  brier_skill
+Constant        0.3003  0.0811   0.5000  0.0890  0.0095             1.0601       0.8603          -0.3803       0.0000
+LogReg          0.2471  0.0692   0.7957  0.3535  0.0103             1.0308       0.9119          -0.2054       0.1471
+MLP-A           0.2478  0.0695   0.7942  0.3453  0.0081             1.0609       0.9350          -0.1960       0.1433
+MLP-B           0.2482  0.0695   0.7938  0.3504  0.0125             1.0926       0.8839          -0.3226       0.1433
+MLP-C           0.2477  0.0693   0.7948  0.3466  0.0085             1.0345       0.9133          -0.2013       0.1451
+StatsBomb xG    0.2442  0.0677   0.7961  0.3782  0.0087             1.0278       1.0029          -0.0303       0.1653
+
+--- External: paired match-level bootstrap (A - B; negative = A better) ---
+       A       B    metric      diff    ci_low   ci_high  significant
+0  MLP-B   MLP-A  log_loss  0.000360 -0.000590  0.001247        False
+1  MLP-B   MLP-A     brier  0.000005 -0.000295  0.000292        False
+2  MLP-B  LogReg  log_loss  0.001077 -0.000864  0.002927        False
+3  MLP-B  LogReg     brier  0.000313 -0.000268  0.000868        False
+4  MLP-A  LogReg  log_loss  0.000717 -0.000966  0.002285        False
+5  MLP-A  LogReg     brier  0.000308 -0.000167  0.000767        False
+
+Chosen hyper-parameters: {
+ "LogReg": {
+  "C": 10.0,
+  "votes": 3
+ },
+ "MLP-A": {
+  "lr": 0.003,
+  "batch_size": 1024,
+  "weight_decay": 0.001,
+  "votes": 4,
+  "val_log_loss": 0.2576954662799835,
+  "best_epoch": 18,
+  "epochs_run": 38
+ },
+ "MLP-B": {
+  "lr": 0.001,
+  "batch_size": 1024,
+  "weight_decay": 0.001,
+  "votes": 2,
+  "val_log_loss": 0.25699716806411743,
+  "best_epoch": 52,
+  "epochs_run": 72
+ },
+ "MLP-C": {
+  "lr": 0.001,
+  "batch_size": 1024,
+  "weight_decay": 0.001,
+  "votes": 3,
+  "val_log_loss": 0.2583381235599518,
+  "best_epoch": 30,
+  "epochs_run": 50
+ }
+}

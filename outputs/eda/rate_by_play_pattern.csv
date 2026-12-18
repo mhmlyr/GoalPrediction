@@ -1,0 +1,10 @@
+play_pattern,shots,goals,goal_rate
+From Corner,6049,519,0.0858
+From Counter,1706,265,0.1553
+From Free Kick,7843,717,0.0914
+From Goal Kick,1458,139,0.0953
+From Keeper,631,58,0.0919
+From Kick Off,425,33,0.0776
+From Throw In,6714,590,0.0879
+Other,48,9,0.1875
+Regular Play,12613,1238,0.0982

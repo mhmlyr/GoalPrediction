@@ -1,0 +1,5 @@
+body_part,shots,goals,goal_rate
+Head,6115,654,0.107
+Left Foot,11852,1055,0.089
+Other,87,31,0.3563
+Right Foot,19433,1828,0.0941

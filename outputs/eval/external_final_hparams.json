@@ -1,0 +1,33 @@
+{
+  "LogReg": {
+    "C": 10.0,
+    "votes": 3
+  },
+  "MLP-A": {
+    "lr": 0.003,
+    "batch_size": 1024,
+    "weight_decay": 0.001,
+    "votes": 4,
+    "val_log_loss": 0.2576954662799835,
+    "best_epoch": 18,
+    "epochs_run": 38
+  },
+  "MLP-B": {
+    "lr": 0.001,
+    "batch_size": 1024,
+    "weight_decay": 0.001,
+    "votes": 2,
+    "val_log_loss": 0.25699716806411743,
+    "best_epoch": 52,
+    "epochs_run": 72
+  },
+  "MLP-C": {
+    "lr": 0.001,
+    "batch_size": 1024,
+    "weight_decay": 0.001,
+    "votes": 3,
+    "val_log_loss": 0.2583381235599518,
+    "best_epoch": 30,
+    "epochs_run": 50
+  }
+}

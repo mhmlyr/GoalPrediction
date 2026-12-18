@@ -1,0 +1,16 @@
+event_id,competition,match_id,distance_m,angle_deg,body_part,shot_type,is_goal,n_splits,MLP-B,LogReg,StatsBomb xG
+7054cb90-11f7-472c-af53-937536ff9324,La Liga,3825742,4.592,74.299,Right Foot,Open Play,0,1,0.833,0.814,0.884
+fe702ec9-6593-48b2-838d-656f29eda945,Ligue 1,3901253,4.394,79.321,Right Foot,Open Play,0,1,0.811,0.876,0.857
+4fe7166e-f96f-469c-9a8d-1fb6b15b9d58,Premier League,3754106,4.262,68.302,Right Foot,Open Play,0,2,0.798,0.742,0.56
+2c80c6e9-8453-4073-a13a-46b19bcf07e1,Ligue 1,3900510,7.361,49.728,Right Foot,Open Play,0,1,0.795,0.71,0.865
+6124d214-8251-4c31-92d8-c165b038630e,Serie A,3879610,5.407,68.104,Left Foot,Open Play,0,1,0.794,0.843,0.881
+32465342-0d5d-4dc6-a35a-ef3b00348139,Premier League,3754335,3.829,85.948,Left Foot,Open Play,0,1,0.787,0.887,0.836
+80d9d928-a125-482a-ac30-97261b3f2dfc,Ligue 1,3900498,4.663,74.798,Right Foot,Open Play,0,1,0.784,0.799,0.761
+6a81f82a-5959-4ee5-823e-29ce3ab5d11c,Serie A,3878609,4.756,66.653,Right Foot,Open Play,0,2,0.78,0.773,0.568
+2e312ffd-64d1-48b2-bb04-04edb3845fac,Premier League,3754321,1.865,126.501,Right Foot,Open Play,0,2,0.778,0.857,0.81
+9a840bce-5978-41f4-88f7-bd10e6598130,Premier League,3754349,6.209,51.322,Left Foot,Open Play,0,1,0.778,0.76,0.375
+03d5996b-6808-4882-8d4b-780020fc6630,La Liga,3825565,3.566,93.767,Right Foot,Open Play,0,1,0.771,0.771,0.642
+68f57922-278d-49cc-893a-da78d77d0dd3,La Liga,3825752,25.073,16.244,Left Foot,Open Play,0,1,0.771,0.892,0.345
+5d37c144-a0b4-4e64-82c2-7d414b353ae9,La Liga,3825613,3.385,94.443,Other,Open Play,0,1,0.753,0.808,0.478
+424380dd-55c7-4dc1-82be-a3d1dc8194f6,Ligue 1,3901167,3.91,86.118,Left Foot,Open Play,0,1,0.752,0.754,0.665
+738aa930-51d8-4334-a12f-57a9fd98e39f,Premier League,3754320,1.399,138.701,Head,Open Play,0,1,0.749,0.777,0.893

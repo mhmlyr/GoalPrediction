@@ -1,0 +1,11 @@
+subset,competition,season,matches,shots,goals,goal_rate
+external,African Cup of Nations,2023,52,1162,98,0.0843
+external,Copa America,2024,32,741,63,0.085
+external,FIFA World Cup,2018,64,1638,135,0.0824
+external,FIFA World Cup,2022,64,1430,152,0.1063
+external,UEFA Euro,2020,51,1234,122,0.0989
+external,UEFA Euro,2024,51,1303,98,0.0752
+league,La Liga,2015/2016,380,9071,945,0.1042
+league,Ligue 1,2015/2016,377,8723,852,0.0977
+league,Premier League,2015/2016,380,9816,913,0.093
+league,Serie A,2015/2016,380,9877,858,0.0869
