@@ -160,12 +160,83 @@ The final models are trained on all league data. For each model, the hyper-param
 
   Lists: `outputs/eval/errors_high_xg_misses.csv` and `outputs/eval/errors_low_xg_goals.csv`.
 
+### 3.7 Data size: would more shots help?
+
+In every split the models were retrained on 25%, 50% and 75% of the training matches. The subsets are nested and sampled by match, the validation and test sets do not change, and every run is tuned on the same grids as the main experiment. The 100% row is the main experiment itself.
+
+| Training matches | Training shots | LogReg | MLP-A | MLP-B |
+|---|---|---|---|---|
+| 25% | 6,520 | 0.2512 | 0.2508 | 0.2509 |
+| 50% | 13,069 | 0.2503 | 0.2495 | 0.2495 |
+| 75% | 19,718 | 0.2500 | 0.2494 | 0.2492 |
+| 100% | 26,292 | 0.2495 | 0.2492 | 0.2492 |
+
+(Test log loss, mean over 5 splits.)
+
+- **Below 50% the amount of data matters.** Going from 25% to 50% improves log loss by 0.0009–0.0014, significantly in 2 of 5 splits for every model.
+- **Above 75% the curve is flat for the MLPs.** The last quarter of the data changes the log loss by −0.0002 (MLP-A) and 0.0000 (MLP-B), and in no split is the change significant. Logistic Regression still gains 0.0005 on average, also without significance in any split.
+- **Conclusion:** with these features the MLPs are practically saturated at about 20,000 shots. Even the whole step from 6,500 to 26,300 shots (0.0017) is about 5 times smaller than the gain from the freeze-frame features (0.008–0.009). So collecting more shots of the same kind is not a promising direction, and single-team seasons, which would add selection bias, were not added.
+
+Figure: `outputs/eval/learning_curve_data_size.png`. Tables: `outputs/eval/data_size_*.csv`.
+
+### 3.8 Additional experiment: CNN on raw freeze-frames
+
+The main comparison gives the networks hand-made numbers. This experiment asks two questions. Can a network learn the positional information by itself from the raw player positions? And does the raw picture contain anything that the hand-made features miss?
+
+- **Input image:** 40 × 40 cells of 1 yard, turned so that the ball is always in the same cell and the goal is straight ahead. The four channels are the goalkeeper, the opponents, the teammates and the shooting cone. Each player is a small Gaussian blob. The ball needs no channel, because its cell never changes. 1,123 of the 44,995 shots are taken from more than 36 yards, so the goal lies outside their image; their distance is still in the tabular input.
+- **Network:** three convolution layers with batch normalization (16, 32 and 32 filters, with two constant coordinate channels), global average and max pooling, then the tabular features are added and the dense part of MLP-B follows (64 and 32 neurons).
+- **Two variants:** *CNN-base* gets the image and the base features only. *CNN-full* gets the image and all features.
+- **Protocol:** same splits, preprocessing, early stopping, metrics and bootstrap as the main experiment. The grid is smaller (4 configurations: dropout ∈ {0, 0.3} × weight decay ∈ {0, 1e-3}, with learning rate 0.001 and batch size 256), because one run takes several minutes on a CPU. The network and this grid were fixed after looking at validation losses of a few first runs. Test results were not looked at before that.
+
+| Model | Positional input | Log loss | Brier | ROC-AUC | ECE | Calib. slope |
+|---|---|---|---|---|---|---|
+| LogReg | none | 0.2583 ± 0.0119 | 0.0730 | 0.796 | 0.0101 | 1.02 |
+| MLP-B | none | 0.2570 ± 0.0113 | 0.0728 | 0.797 | 0.0087 | 0.98 |
+| **CNN-base** | image | 0.2525 ± 0.0142 | 0.0718 | 0.811 | 0.0126 | 0.94 |
+| MLP-B | hand-made features | 0.2492 ± 0.0112 | 0.0707 | 0.814 | 0.0096 | 0.99 |
+| **CNN-full** | image + hand-made features | 0.2496 ± 0.0111 | 0.0709 | 0.814 | 0.0117 | 0.99 |
+
+| Comparison (A − B) | Mean Δ log loss | Range over splits | A significantly better | B significantly better |
+|---|---|---|---|---|
+| CNN-base − MLP-B without freeze-frame | −0.0045 | −0.0110 to +0.0021 | 3 of 5 | 0 of 5 |
+| CNN-base − MLP-B with all features | +0.0033 | −0.0009 to +0.0094 | 0 of 5 | 2 of 5 |
+| CNN-full − MLP-B with all features | +0.0004 | −0.0018 to +0.0015 | 0 of 5 | 0 of 5 |
+| CNN-full − LogReg with all features | +0.0001 | −0.0044 to +0.0024 | 1 of 5 | 0 of 5 |
+
+- **The CNN learns positional information by itself.** Without any hand-made player features it closes on average about 58% of the gap between MLP-B without and with these features (0.0045 of 0.0078).
+- **It does not learn it as well or as reliably.** The result changes a lot between splits: in one split the CNN matches the hand-made features, in another it is no better than having no positional information.
+- **The image adds nothing on top of the hand-made features.** CNN-full is not significantly different from MLP-B in any split.
+- **The CNN overfits quickly.** The best validation loss comes after 6–16 epochs, while the training loss keeps falling. Dropout did not solve this: it was selected in only 1 of 10 cases.
+
+**External test (6 tournaments, one evaluation, same protocol as section 3.5):**
+
+| Model | Log loss | Brier | ROC-AUC | Calib. slope | Σ xG / goals |
+|---|---|---|---|---|---|
+| LogReg | 0.2471 | 0.0692 | 0.796 | 0.91 | 1.03 |
+| MLP-B | 0.2482 | 0.0695 | 0.794 | 0.88 | 1.09 |
+| CNN-base | 0.2496 | 0.0698 | 0.790 | 0.88 | 1.15 |
+| CNN-full | 0.2466 | 0.0688 | 0.796 | 1.02 | 1.17 |
+
+- CNN-full has the lowest log loss and Brier score of our models here. Its Brier score is significantly better than that of MLP-B (difference −0.0007, 95% CI −0.0013 to −0.00004), but neither its log loss nor any comparison with Logistic Regression is significant.
+- At the same time it overestimates the total number of goals by 17%, more than any other model.
+- This is a single training run on one test set, and the league splits show no such advantage. We read it as a hint that the image might help under a distribution shift, not as evidence that the CNN is better.
+
+Figures: `outputs/eval/cnn_comparison.png` (all models, split by split) and `outputs/eval/cnn_input_examples.png` (what the network sees). Tables: `outputs/eval/cnn_*.csv` and `outputs/eval/external_cnn_*.csv`.
+
+### 3.9 Interactive GUI
+
+`gui/index.html` opens in any browser, without Python or an internet connection. The user drags the ball, goalkeeper, opponents and teammates on a pitch, sets the body part, technique, shot type and situation, and sees the xG of all six models side by side, together with the image that the CNN receives. It can start from nine real tournament shots, which were not used for training, and shows what happened and StatsBomb's xG for them.
+
+The final models of sections 3.5 and 3.8 are exported to JavaScript. `gui/test.html` checks this version against the Python predictions on 300 tournament shots. The largest difference is below 0.0001.
+
 ## 4. Discussion
 
 1. **Depth:** across five repeated match-grouped splits, MLP-B (two hidden layers) does not improve on MLP-A (one hidden layer) or on Logistic Regression in log loss or Brier score. With 37k shots and well-designed geometric features (distance, angle, shooting cone), the relationship is close to linear on the logit scale.
 2. **Where the ANNs help:** the MLPs model the non-linear rise in scoring probability for very close, wide-angle shots better than Logistic Regression. They are better calibrated in the 0–6 m and >60° ranges.
 3. **Features beat architecture:** adding the freeze-frame features improves every model about 20–30 times more than changing the architecture does.
-4. **Comparison with a professional model:** StatsBomb's xG is still slightly better (0.2469 vs 0.2490 log loss). It is trained on much more data and on features that we do not have (for example, shot height and the full positional context). Our models reach about 94% of its Brier skill.
+4. **Hand-made features versus learned features:** a CNN can extract much of the positional information from raw player positions, but with about 26,000 training shots it stays behind a few well-chosen numbers, and on the league data it adds nothing to them. For this problem and data size, domain knowledge in the inputs is worth more than a more powerful network.
+5. **Data size:** the MLPs are saturated at about 20,000 shots, so more data of the same kind would hardly help. The remaining gap to StatsBomb's model is more likely to come from information that our inputs do not contain.
+6. **Comparison with a professional model:** StatsBomb's xG is still slightly better (0.2469 vs 0.2490 log loss). It is trained on much more data and on features that we do not have (for example, shot height and the full positional context). Our models reach about 94% of its Brier skill.
 
 ## 5. Limitations
 
@@ -173,16 +244,16 @@ The final models are trained on all league data. For each model, the hyper-param
 - Freeze-frames are manually annotated snapshots and do not always include all 22 players.
 - Some shot context is not observed: ball height, shooter skill and goalkeeper movement.
 - The hyper-parameter grids are small (20 configurations per MLP), so other optimizers or learning-rate schedules were not explored. A wider weight-decay grid (up to 1e-2) did not change any selection, so the regularization range is adequately covered.
+- The CNN had a smaller tuning budget than the MLPs (4 instead of 20 configurations) and only one basic design was studied in full. A larger budget, data augmentation or a network made for sets of players (such as DeepSets) could do better, so the result does not show that raw positions are useless in general.
 - The repeated splits share matches, so the 5 test sets are not independent. Their standard deviation shows stability, but it is not an independent-sample confidence interval.
 
 ## 6. Future work
 
-The work below is planned. None of it has been carried out yet, so there are no results for it in this report.
+The learning curve, the CNN and the GUI that were planned in the progress report are done (sections 3.7–3.9). None of the ideas below has been carried out.
 
-1. **Data size (learning curve):** train on 25%, 50%, 75% and 100% of the training matches in each split and track test log loss. If the curve is still falling at 100%, more unbiased data would help. If it is flat, the models are saturated and new features matter more than new data.
-2. **CNN on raw freeze-frames:** turn each freeze-frame into a small image of the area around the goal, with separate channels for opponents, teammates, the goalkeeper and the shooting cone, and combine a CNN with the tabular features. This tests whether a neural network can learn positional information from raw data instead of hand-crafted features. It uses the same splits, metrics and bootstrap as the main comparison.
-3. **Interactive GUI:** a simple application where the user places a shot on a pitch, sets the shot type, body part and the positions of the goalkeeper and defenders, and sees the predicted xG of each model side by side. It will use the final trained models and make the results easier to explore and present.
-4. **Final report and poster** with the main figures and conclusions.
+1. **New information instead of bigger models:** type of assist (through ball, cross, cut-back), speed of the attack, and the goalkeeper's position relative to the shooting line. Sections 3.4, 3.7 and 3.8 all suggest that this is where improvement can come from.
+2. **Networks for sets of players:** a DeepSets model takes the players as an unordered set of coordinates, so it needs no image and fewer design choices than the CNN.
+3. **Another classical baseline:** gradient boosting on the same features.
 
 ## 7. Reproduction
 
@@ -194,4 +265,10 @@ The work below is planned. None of it has been carried out yet, so there are no 
 .\.venv\Scripts\python.exe src\train.py noff
 .\.venv\Scripts\python.exe src\evaluate.py
 .\.venv\Scripts\python.exe src\external_test.py
+.\.venv\Scripts\python.exe src\learning_curve.py                 # section 3.7
+.\.venv\Scripts\python.exe src\extract_freeze_frames.py          # needs the raw data; its output is in the repository
+.\.venv\Scripts\python.exe src\train_cnn.py                      # section 3.8, about 80 minutes on a 6-core laptop CPU
+.\.venv\Scripts\python.exe src\evaluate_cnn.py
+.\.venv\Scripts\python.exe src\external_cnn.py
+.\.venv\Scripts\python.exe src\export_gui.py                     # section 3.9
 ```

@@ -1,0 +1,57 @@
+finished seed22_frac75
+finished seed55_frac75
+finished seed44_frac75
+finished seed33_frac75
+finished seed11_frac75
+finished seed11_frac50
+finished seed22_frac50
+finished seed33_frac50
+finished seed55_frac50
+finished seed44_frac50
+finished seed11_frac25
+finished seed22_frac25
+finished seed33_frac25
+finished seed44_frac25
+finished seed55_frac25
+                n_shots_mean  n_shots_std  log_loss_mean  log_loss_std  brier_mean  brier_std  roc_auc_mean  roc_auc_std  ece_mean  ece_std  calib_slope_mean  calib_slope_std
+percent model                                                                                                                                                                 
+25      LogReg        6520.2      70.8322         0.2512        0.0105      0.0712     0.0033        0.8105       0.0082    0.0109   0.0021            0.9999           0.0654
+        MLP-A         6520.2      70.8322         0.2508        0.0112      0.0711     0.0036        0.8113       0.0096    0.0090   0.0013            1.0178           0.0409
+        MLP-B         6520.2      70.8322         0.2509        0.0115      0.0711     0.0036        0.8110       0.0094    0.0095   0.0025            0.9948           0.0369
+50      LogReg       13068.8      81.7417         0.2503        0.0113      0.0708     0.0034        0.8122       0.0094    0.0113   0.0035            0.9913           0.0376
+        MLP-A        13068.8      81.7417         0.2495        0.0111      0.0707     0.0034        0.8136       0.0103    0.0102   0.0024            0.9805           0.0500
+        MLP-B        13068.8      81.7417         0.2495        0.0112      0.0708     0.0035        0.8139       0.0104    0.0095   0.0028            1.0004           0.0419
+75      LogReg       19717.6     119.4270         0.2500        0.0109      0.0708     0.0034        0.8131       0.0084    0.0104   0.0013            1.0046           0.0500
+        MLP-A        19717.6     119.4270         0.2494        0.0110      0.0707     0.0034        0.8140       0.0100    0.0096   0.0030            1.0053           0.0441
+        MLP-B        19717.6     119.4270         0.2492        0.0110      0.0707     0.0035        0.8147       0.0095    0.0089   0.0027            1.0024           0.0193
+100     LogReg       26292.0     107.0257         0.2495        0.0111      0.0706     0.0035        0.8135       0.0087    0.0096   0.0011            1.0107           0.0377
+        MLP-A        26292.0     107.0257         0.2492        0.0110      0.0707     0.0035        0.8140       0.0098    0.0097   0.0029            0.9940           0.0383
+        MLP-B        26292.0     107.0257         0.2492        0.0112      0.0707     0.0035        0.8141       0.0102    0.0096   0.0038            0.9874           0.0389
+
+Paired match-level bootstrap, A - B (negative = more data is better)
+                          mean_diff  splits_A_better  splits_B_better
+metric   model  A    B                                               
+log_loss LogReg 100% 75%   -0.00046                0                0
+brier    LogReg 100% 75%   -0.00015                1                0
+log_loss MLP-A  100% 75%   -0.00022                0                0
+brier    MLP-A  100% 75%   -0.00004                0                0
+log_loss MLP-B  100% 75%    0.00000                0                0
+brier    MLP-B  100% 75%   -0.00007                0                0
+log_loss LogReg 75%  50%   -0.00035                1                0
+brier    LogReg 75%  50%   -0.00005                0                0
+log_loss MLP-A  75%  50%   -0.00012                0                0
+brier    MLP-A  75%  50%   -0.00001                0                0
+log_loss MLP-B  75%  50%   -0.00030                0                0
+brier    MLP-B  75%  50%   -0.00004                0                0
+log_loss LogReg 50%  25%   -0.00086                2                0
+brier    LogReg 50%  25%   -0.00033                2                0
+log_loss MLP-A  50%  25%   -0.00128                2                0
+brier    MLP-A  50%  25%   -0.00034                2                0
+log_loss MLP-B  50%  25%   -0.00141                2                0
+brier    MLP-B  50%  25%   -0.00029                2                0
+log_loss LogReg 100% 25%   -0.00167                2                0
+brier    LogReg 100% 25%   -0.00053                2                0
+log_loss MLP-A  100% 25%   -0.00163                2                0
+brier    MLP-A  100% 25%   -0.00040                1                0
+log_loss MLP-B  100% 25%   -0.00171                1                0
+brier    MLP-B  100% 25%   -0.00040                1                0

@@ -1,0 +1,42 @@
+              log_loss   brier  roc_auc  pr_auc     ece  sum_xg_over_goals  calib_slope  calib_intercept  brier_skill
+LogReg          0.2471  0.0692   0.7957  0.3535  0.0103             1.0308       0.9119          -0.2054       0.1471
+MLP-A           0.2478  0.0695   0.7942  0.3453  0.0081             1.0609       0.9350          -0.1960       0.1433
+MLP-B           0.2482  0.0695   0.7938  0.3504  0.0125             1.0926       0.8839          -0.3226       0.1433
+MLP-C           0.2477  0.0693   0.7948  0.3466  0.0085             1.0345       0.9133          -0.2013       0.1451
+CNN-base        0.2496  0.0698   0.7901  0.3481  0.0190             1.1488       0.8809          -0.3877       0.1396
+CNN-full        0.2466  0.0688   0.7958  0.3598  0.0162             1.1664       1.0193          -0.1686       0.1514
+StatsBomb xG    0.2442  0.0677   0.7961  0.3782  0.0087             1.0278       1.0029          -0.0303       0.1653 
+
+          A             B    metric     diff   ci_low  ci_high  significant
+0  CNN-full        LogReg  log_loss -0.00053 -0.00302  0.00196        False
+1  CNN-full        LogReg     brier -0.00035 -0.00106  0.00033        False
+2  CNN-full         MLP-B  log_loss -0.00161 -0.00395  0.00075        False
+3  CNN-full         MLP-B     brier -0.00066 -0.00128 -0.00004         True
+4  CNN-base         MLP-B  log_loss  0.00140 -0.00182  0.00471        False
+5  CNN-base         MLP-B     brier  0.00029 -0.00065  0.00124        False
+6  CNN-full      CNN-base  log_loss -0.00301 -0.00608  0.00001        False
+7  CNN-full      CNN-base     brier -0.00096 -0.00177 -0.00010         True
+8  CNN-full  StatsBomb xG  log_loss  0.00239 -0.00089  0.00562        False
+9  CNN-full  StatsBomb xG     brier  0.00112  0.00018  0.00205         True 
+ {
+ "CNN-base": {
+  "lr": 0.001,
+  "batch_size": 256,
+  "weight_decay": 0.0,
+  "dropout": 0.0,
+  "votes": 3,
+  "val_log_loss": 0.26120525598526,
+  "best_epoch": 10,
+  "epochs_run": 30
+ },
+ "CNN-full": {
+  "lr": 0.001,
+  "batch_size": 256,
+  "weight_decay": 0.0,
+  "dropout": 0.0,
+  "votes": 3,
+  "val_log_loss": 0.2585134506225586,
+  "best_epoch": 5,
+  "epochs_run": 25
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "n_matches": 531,
+  "n_shots": 13008,
+  "LogReg": {
+    "C": 1.0,
+    "val_log_loss": 0.24331964552402496
+  },
+  "MLP-A": {
+    "lr": 0.003,
+    "batch_size": 256,
+    "weight_decay": 0.003,
+    "val_log_loss": 0.24220576882362366,
+    "best_epoch": 49,
+    "epochs_run": 69
+  },
+  "MLP-B": {
+    "lr": 0.001,
+    "batch_size": 256,
+    "weight_decay": 0.003,
+    "val_log_loss": 0.24244704842567444,
+    "best_epoch": 49,
+    "epochs_run": 69
+  }
+}

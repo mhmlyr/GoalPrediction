@@ -13,3 +13,10 @@ data/statsbomb/
 
 # Old grid-search run, kept only locally
 outputs/_grid_v1/
+
+# CNN experiment: rendered image cache and per-run files
+data/freeze_frame_images.npy
+outputs/models/cnn/runs/
+
+# Fitted final models (recreated by external_test.py and external_cnn.py)
+outputs/models/final/

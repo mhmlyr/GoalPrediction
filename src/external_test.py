@@ -4,6 +4,8 @@ Hyper-parameters: for each model, the configuration selected most often across t
 (ties broken by mean validation log loss). League matches are split once (85/15, grouped by
 match) so the MLPs still have a validation set for early stopping. Tournaments are never
 used for training, tuning or early stopping.
+
+The fitted models are also saved to outputs/models/final/tabular.pt for the GUI (src/export_gui.py).
 """
 import json
 from collections import defaultdict
@@ -52,11 +54,15 @@ c, votes = pick("LogReg", ["C"])
 lr = LogisticRegression(alpha=1.0 / c["C"], max_iter=5000).fit(Xtr, ytr)
 preds["LogReg"] = lr.predict_proba(Xex)[:, 1]
 chosen["LogReg"] = {**c, "votes": votes}
+states = {}
 for arch in ARCHS:
     h, votes = pick(arch, ["lr", "batch_size", "weight_decay"])
     model, info, _ = train_mlp(arch, h, Xtr, ytr, Xva, yva, FINAL_SEED)
     preds[arch] = predict_mlp(model, Xex)
     chosen[arch] = {**h, "votes": votes, **info}
+    states[arch] = model.state_dict()
+(OUT / "models" / "final").mkdir(exist_ok=True)
+torch.save({"pre": pre, "logreg": lr, "mlps": states}, OUT / "models" / "final" / "tabular.pt")
 preds["StatsBomb xG"] = preds["statsbomb_xg"]
 preds.to_csv(OUT / "models" / "external_preds.csv", index=False)
 json.dump(chosen, open(ev / "external_final_hparams.json", "w"), indent=2, default=float)

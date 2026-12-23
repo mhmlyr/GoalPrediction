@@ -1,0 +1,22 @@
+{
+  "CNN-base": {
+    "lr": 0.001,
+    "batch_size": 256,
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "votes": 3,
+    "val_log_loss": 0.26120525598526,
+    "best_epoch": 10,
+    "epochs_run": 30
+  },
+  "CNN-full": {
+    "lr": 0.001,
+    "batch_size": 256,
+    "weight_decay": 0.0,
+    "dropout": 0.0,
+    "votes": 3,
+    "val_log_loss": 0.2585134506225586,
+    "best_epoch": 5,
+    "epochs_run": 25
+  }
+}

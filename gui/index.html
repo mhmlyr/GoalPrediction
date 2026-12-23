@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>xG explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>xG explorer</h1>
+  <p>Drag the ball and the players. Every model updates its goal probability at once.</p>
+</header>
+<main>
+  <section class="side" aria-label="Pitch">
+    <div class="panel">
+    <div class="bar">
+      <label class="grow">Start from a real shot
+        <select id="example"></select>
+      </label>
+      <button id="addOpp" type="button"><i class="dot opp"></i>Add opponent</button>
+      <button id="addTeam" type="button"><i class="dot team"></i>Add teammate</button>
+      <button id="toggleGk" type="button"><i class="dot gk"></i><span>Remove goalkeeper</span></button>
+      <button id="remove" type="button" disabled>Remove selected</button>
+    </div>
+    <svg id="pitch" viewBox="-1 -4 82 56" role="application"
+         aria-label="Attacking half. Drag a piece, or select it with Tab and move it with the arrow keys."></svg>
+    <dl id="facts"></dl>
+    </div>
+    <div class="panel cnn">
+      <canvas id="cnnView" width="240" height="240" aria-label="Image that the CNN receives"></canvas>
+      <div>
+        <h2>What the CNN sees</h2>
+        <p class="note">A 40 × 40 yard image, turned so that the goal is always straight ahead of the ball.
+          The other models only get numbers such as distance, angle and players in the shooting cone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="side">
+    <div class="panel">
+      <h2>Goal probability (xG)</h2>
+      <div id="results"></div>
+      <p id="reference" class="note"></p>
+    </div>
+    <div class="panel">
+      <h2>Shot</h2>
+      <form id="controls">
+        <label>Body part <select name="body_part"></select></label>
+        <label>Technique <select name="technique"></select></label>
+        <label>Shot type <select name="shot_type"></select></label>
+        <label>Attack started from <select name="play_pattern"></select></label>
+        <fieldset id="flags"></fieldset>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>Models trained on 2015/16 league shots, StatsBomb Open Data. The example shots come from tournaments
+  that were not used for training. Penalties are not covered.</footer>
+<script src="models.js"></script>
+<script src="xg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
