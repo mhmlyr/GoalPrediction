@@ -20,3 +20,6 @@ outputs/models/cnn/runs/
 
 # Fitted final models (recreated by external_test.py and external_cnn.py)
 outputs/models/final/
+
+# Print copy of the poster, kept only locally
+poster/print/
